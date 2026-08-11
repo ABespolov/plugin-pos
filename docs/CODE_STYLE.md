@@ -38,13 +38,57 @@ more than the two methods it would save.
 
 Mapping is called only from a repository.
 
-## Put logic on the type
+## Modern Dart
 
-Data about an enum belongs on the enum. If you would write
-`double _heightOf(Size s) => switch (s) {…}`, make it a getter on `Size`.
+The SDK is 3.12. These forms are stable here — all of them verified against the
+pinned SDK, not assumed — and they are the project standard.
 
-Model finite state as a `sealed` class with an exhaustive `switch` — no `default`,
-so the compiler flags the case you add later. Async state stays `AsyncValue.when`.
+**Dot shorthands.** When the context type is an enum or exposes the member, drop
+the prefix:
+
+```dart
+Button(kind: .primary, size: .large)
+crossAxisAlignment: .stretch,
+=> switch (size) { .small => 32, .large => 56 };
+```
+
+Keep the prefix when the context type doesn't expose the member —
+`begin: Alignment.topCenter` stays, because the parameter is `AlignmentGeometry`
+and `topCenter` lives on `Alignment`. If a shorthand doesn't resolve, the
+analyzer says so; write it out rather than fighting it.
+
+**Put logic on the type.** Data about an enum belongs on the enum. If you would
+write `double _heightOf(Size s) => switch (s) {…}`, make it a getter on `Size`. No
+dangling `_xOf(EnumType)` helpers beside a widget.
+
+```dart
+enum ButtonSize {
+  small, large;
+  double get height => switch (this) { .small => 32, .large => 56 };
+}
+```
+
+**`sealed` + exhaustive `switch` for finite state.** No `default` — the compiler
+then flags the case you add later instead of letting it fall through silently.
+Bind fields in the pattern rather than casting:
+
+```dart
+String describe(Load state) => switch (state) {
+  Ready(:final value) => 'ready $value',
+  Failed(:final error) => 'failed $error',
+};
+```
+
+Riverpod async state stays `AsyncValue.when`.
+
+**Records for local multi-return only.** A throwaway `(int, String)` inside one
+method is fine, and `final (count, label) = pair();` beats two temporaries.
+Anything crossing a layer or returned from a public API is a freezed model —
+records have no name, so they are undiscoverable at the call site.
+
+**Also standard:** `switch` expressions over statement-`switch` for pure mapping;
+collection-`if` and collection-`for` in widget trees instead of
+`.map().toList()`; `if (value case final v?)` instead of a null check plus `!`.
 
 ## Structure
 
@@ -65,6 +109,16 @@ so the compiler flags the case you add later. Async state stays `AsyncValue.when
   surface through state, never from a `catch` inside a widget.
 - **The UI never renders a raw exception.** `toString()` is for the log.
 - `if (value case final v?)`, never `value!`.
+
+## Responsive layout
+
+**Layout is chosen by a breakpoint; `flutter_screenutil` only scales sizes inside
+the layout already chosen.** `LayoutBuilder` decides two-pane versus stacked;
+`.w` / `.h` / `.sp` never decide anything. A scale factor cannot switch a layout,
+and treating it as if it could turns the tablet POS into a stretched phone.
+
+`designSize` is the device the layout was drawn for — 1024×768 for the POS,
+375×812 for the manager — not a target to scale every surface toward.
 
 ## Edge cases
 
