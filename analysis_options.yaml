@@ -1,0 +1,31 @@
+# One config for the whole workspace — the analyzer walks up to the nearest
+# ancestor, so the packages carry none of their own.
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - "build/**"
+    - "**/build/**"
+    - "**/*.freezed.dart"
+    - "**/*.g.dart"
+  language:
+    strict-casts: true
+    strict-raw-types: true
+  errors:
+    # A warning is an error; nothing is handed back with yellow squiggles.
+    unawaited_futures: error
+    avoid_print: error
+
+linter:
+  rules:
+    - prefer_const_constructors
+    - prefer_const_declarations
+    - prefer_const_literals_to_create_immutables
+    - prefer_final_locals
+    - unawaited_futures
+    - avoid_print
+    - require_trailing_commas
+    - always_declare_return_types
+    - avoid_dynamic_calls
+    - cancel_subscriptions
+    - close_sinks

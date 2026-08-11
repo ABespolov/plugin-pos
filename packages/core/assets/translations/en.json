@@ -1,0 +1,30 @@
+{
+  "common": {
+    "sold_out": "Sold out",
+    "available": "Available",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete"
+  },
+  "pos": {
+    "title": "Order",
+    "menu_empty": "The menu is empty",
+    "order_empty": "Tap an item to start an order",
+    "total": "Total",
+    "checkout": "Charge {amount}",
+    "clear_order": "Clear order",
+    "line_repriced": "Was {previous}, now {current}",
+    "line_removed": "No longer on the menu"
+  },
+  "manager": {
+    "title": "Menu",
+    "new_item": "New item",
+    "edit_item": "Edit item",
+    "field_name": "Name",
+    "field_price": "Price",
+    "field_category": "Category",
+    "delete_confirm": "Delete {name}?",
+    "invalid_price": "Enter a price like 3.50"
+  }
+}

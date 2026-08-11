@@ -1,0 +1,12 @@
+name: pos_workspace
+description: "Lightweight POS with remote menu control — workspace root, holds no code."
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ^3.12.0
+
+workspace:
+  - packages/core
+  - apps/pos
+  - apps/manager

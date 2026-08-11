@@ -1,0 +1,15 @@
+# FVM: the pin (.fvm/fvm_config.json) is committed, the SDK symlink is not.
+.fvm/flutter_sdk
+
+# Dart / Flutter build output
+.dart_tool/
+build/
+*.iml
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Generated code IS committed (*.freezed.dart, slang *.g.dart) so the cold path
+# stays `flutter pub get && flutter run`, with no build_runner step.
