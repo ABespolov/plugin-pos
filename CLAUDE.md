@@ -49,3 +49,29 @@ firebase deploy --only firestore:rules
 # only after editing a model — generated files are committed
 cd packages/core && fvm dart run build_runner build --delete-conflicting-outputs
 ```
+
+## The MCP server
+
+[.mcp.json](.mcp.json) registers the SDK's Dart MCP server: the analyzer, the
+widget inspector, runtime errors and hot reload against a **running** app. That
+last part is why it earns its place here — the live-update requirement above is
+otherwise only ever checked by a human watching two screens.
+
+It runs as `fvm dart`, for the same reason every other command does, plus one:
+MCP servers start before any command in the session, so the gitignored
+`.fvm/flutter_sdk` symlink may not exist yet — in a fresh worktree it never does.
+`fvm` reads the committed pin and recreates it; a path through the symlink would
+fail on exactly the checkout you work in.
+
+The Flutter tools need a live connection: `dtd` with command `connect` first, or
+`widget_inspector` replies with nothing but that instruction. Both apps running at
+once is the normal case here, so pass `appUri` to say which one you mean, and
+`summaryOnly: true` to cut the tree down to widgets our own code created.
+
+The flags in `.mcp.json` are not cosmetic. `run_tests` and the app-lifecycle tools
+ship **disabled** in server 0.1.4 — the `--help` text claiming every feature is on
+by default is wrong — so they are switched back on by name. `flutter_driver` is
+switched off because nothing wires it up: no dependency, no
+`enableFlutterDriverExtension()` in either `main.dart`. Adding it buys screenshots
+and taps on a native target; it stays useless under `-d chrome`, which
+flutter_driver does not support.

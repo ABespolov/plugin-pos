@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "dart": {
+      "command": "fvm",
+      "args": [
+        "dart",
+        "mcp-server",
+        "-x",
+        "flutter_driver",
+        "-x",
+        "create_project",
+        "--enable",
+        "run_tests",
+        "--enable",
+        "flutter_app_lifecycle"
+      ]
+    }
+  }
+}

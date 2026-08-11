@@ -86,6 +86,7 @@
       "Bash(exit *)",
       "Bash(bash /private/tmp/claude-501/*)",
       "Bash(sh /private/tmp/claude-501/*)",
+      "mcp__dart",
       "mcp__refero",
       "mcp__chrome-devtools"
     ],
