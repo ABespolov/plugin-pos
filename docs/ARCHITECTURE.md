@@ -1,20 +1,28 @@
 # Architecture
 
-The three packages are one pub workspace: `workspace:` in the root
+The four packages are one pub workspace: `workspace:` in the root
 `pubspec.yaml`, `resolution: workspace` in each member. One `fvm flutter pub get` at
-the root resolves all three — a single `pubspec.lock`, a single `.dart_tool`. No
+the root resolves all four — a single `pubspec.lock`, a single `.dart_tool`. No
 Melos, nothing for a reviewer to install.
 
 ## The boundary
 
-- **Dependencies point apps → core. Never core → an app.** A `package:pos/…`
-  import inside `packages/core` is a defect.
+- **Dependencies point apps → core and apps → design. Never the other way, and
+  never between core and design.** A `package:pos/…` import inside a package is a
+  defect.
 - **Core holds no UI** — no widgets, no `BuildContext`, no navigation. Everything
   in it must be unit-testable without a widget tree.
-- **Nothing exists twice.** Grep the other app and core before writing any type or
-  helper. If both apps need it, it belongs in core — move it when the second
-  consumer appears, never later. Postponed promotion guarantees drift.
-- Both apps import `package:core/core.dart` and nothing under `core/lib/src/`.
+- **Design holds no logic and no data** — no repositories, no Firestore, no
+  models. It is tokens, the theme and widgets that take everything they render as
+  arguments. Its only dependency is `flutter`; `flutter_screenutil` deliberately
+  is not one, because scaling is `.sp` at a call site inside a layout the app
+  already chose.
+- **Nothing exists twice.** Grep the other app, core and design before writing any
+  type, helper or widget. If both apps need it, it belongs in the package — move
+  it when the second consumer appears, never later. Postponed promotion guarantees
+  drift.
+- Both apps import `package:core/core.dart` and `package:design/design.dart`, and
+  nothing under either package's `lib/src/`.
 
 ## Riverpod — hand-written providers
 
@@ -75,7 +83,11 @@ fails to compile the build script (`getInvocation` was removed). Pinning
 | A model, or logic testable without a widget tree | `packages/core/lib/src/` + an export from `core.dart` |
 | Firestore access of any kind | `packages/core/lib/src/repositories/` |
 | A provider both apps read | `packages/core/lib/src/` |
-| A screen or widget | that app's `lib/` — never core |
+| A colour, size, radius, duration or text style | `packages/design/lib/src/tokens.dart` — and in `../plugin-design/tokens.css` first |
+| An atom from `../plugin-design/ui.jsx` — `Btn`, `Card`, `Slab`, `Money`, `Field`, `Sheet`, … | `packages/design/lib/src/widgets/` + an export from `design.dart` |
+| A screen, or a widget that reads a provider | that app's `lib/` — never core, never design |
 
-Deciding question: *can I test this without `pumpWidget`?* If yes, it belongs in
-core.
+Two deciding questions: *can I test this without `pumpWidget`?* If yes, it belongs
+in core. *Does it exist in the prototype's `ui.jsx`, and would the other app use
+it?* If yes, it belongs in design — everything it renders arrives as an argument,
+so it never reaches for a provider or a repository.

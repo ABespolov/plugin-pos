@@ -1,4 +1,5 @@
 import 'package:core/core.dart';
+import 'package:design/design.dart';
 import 'package:device_preview/device_preview.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -22,8 +23,8 @@ void main() {
 class ManagerApp extends StatelessWidget {
   const ManagerApp({super.key});
 
-  /// The phone the manager console is laid out for.
-  static const Size _designSize = Size(375, 812);
+  /// The phone `../plugin-design` draws against.
+  static const Size _designSize = Size(390, 844);
 
   @override
   Widget build(BuildContext context) {
@@ -35,9 +36,7 @@ class ManagerApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         locale: DevicePreview.locale(context),
         builder: DevicePreview.appBuilder,
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF2DA44E)),
-        ),
+        theme: appTheme(),
         home: const _Placeholder(),
       ),
     );

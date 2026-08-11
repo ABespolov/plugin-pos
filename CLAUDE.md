@@ -7,6 +7,7 @@ Dart command as `fvm flutter …` / `fvm dart …`, or you get the machine's glo
 
 ```
 packages/core   models, repositories, business logic — shared by both apps
+packages/design tokens, typefaces, theme, shared widgets — shared by both apps
 apps/pos        tablet/web: live menu, order building, running total
 apps/manager    phone/web: menu CRUD, availability toggle
 firebase/       firestore.rules
@@ -15,10 +16,50 @@ firebase/       firestore.rules
 Manager edits must reach the POS **live, without a restart**. That is the product
 requirement the whole design serves.
 
+## The design — every screen is already drawn
+
+Both apps exist as a working prototype in the sibling repo **`../plugin-design`**,
+and it is not a mood board: it is the specification. **Open it before writing UI
+for a feature, and build what it shows.**
+
+```bash
+cd ../plugin-design && python3 serve.py   # http://localhost:8001/index.html
+```
+
+`index.html` is the canvas — the two screens, interactive, plus a still for each
+state they pass through. `_live.html?s=POSOrder&d=tablet&state=open` renders one
+screen on its own, which is the fast way to look at a single state.
+
+| There | Is |
+|---|---|
+| `screens.jsx` | `POSOrder`, `ManagerMenu`, `ManagerItemSheet` — the screens, with a `state` prop per drawn state |
+| `ui.jsx` | the component contracts: `Btn`, `Card`, `Slab`, `Money`, `Toggle`, `MenuTile`, `OrderLine`, `ItemRow`, `Field`, `Sheet`, … |
+| `STYLE_GUIDE.md` | the *why* — reference lock and a decision ledger, one row per decision |
+| `tokens.css` | the machine-readable half, mirrored by [packages/design/lib/src/tokens.dart](packages/design/lib/src/tokens.dart) |
+
+**The edge cases are answered there, not open questions.** Before the first
+snapshot, an empty menu, an item going sold out under the cashier's thumb, a price
+changing beneath an open ticket, an item leaving the menu mid-order, a change in a
+category nobody is watching, saving a form with nothing filled in, the delete
+confirm — each is a drawn artboard. Implementing a feature and *then* asking what
+the empty state should look like means the answer was on screen the whole time.
+
+Two standing rules follow:
+
+- **A visual value that isn't in `tokens.css` doesn't get invented in Dart.** It
+  gets added there first, then mirrored. Nothing in a widget hardcodes a colour,
+  size, radius or spacing.
+- **Where the Flutter build and the prototype disagree, say so and fix one of
+  them in the same change.** The prototype is the source of truth for what a
+  screen is; the Flutter code is the source of truth for what is technically
+  possible. When those collide — as they did over tabular figures — the design
+  repo gets the correction too, with the reason.
+
 ## The docs
 
-Feature work starts with a spec in [specs/](specs/README.md), committed before its
-implementation. The rest of these are standing rules.
+Feature work starts at the prototype above, then a spec in
+[specs/](specs/README.md), committed before its implementation. The rest of these
+are standing rules.
 
 | | |
 |---|---|
@@ -27,7 +68,7 @@ implementation. The rest of these are standing rules.
 | [docs/CODE_STYLE.md](docs/CODE_STYLE.md) | Flutter practices, naming, KISS/DRY, the comment budget |
 | [docs/AI_SLOP.md](docs/AI_SLOP.md) | What this codebase's own process gets wrong, and how to catch it |
 | [docs/TESTING.md](docs/TESTING.md) | Which tests are worth writing, and how to run them |
-| [docs/WORKFLOW.md](docs/WORKFLOW.md) | Plan gate, the critic/reviewer loop, verifying library APIs |
+| [docs/WORKFLOW.md](docs/WORKFLOW.md) | The prototype-first loop, the plan gate, the critic/reviewer pair, verifying library APIs |
 | [docs/WORKTREES.md](docs/WORKTREES.md) | One worktree per feature, and the SDK symlink a fresh one lacks |
 
 Read ARCHITECTURE and FIRESTORE before any non-trivial change; the rest apply on
@@ -40,7 +81,7 @@ reader to skim past all of them.
 ## Commands
 
 ```bash
-fvm flutter pub get              # from the repo root — resolves all three packages
+fvm flutter pub get              # from the repo root — resolves all four packages
 fvm flutter test packages/core   # the shared logic (a bare `flutter test` here finds nothing)
 fvm flutter analyze              # whole workspace
 fvm flutter run -d chrome        # from apps/pos or apps/manager

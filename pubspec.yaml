@@ -8,5 +8,6 @@ environment:
 
 workspace:
   - packages/core
+  - packages/design
   - apps/pos
   - apps/manager

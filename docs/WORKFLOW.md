@@ -5,10 +5,19 @@
 Feature work runs one ticket at a time:
 
 ```
-spec → critic → fold findings → commit the spec → implement → reviewer → commit
+prototype → spec → critic → fold findings → commit the spec → implement → reviewer → commit
 ```
 
-Six steps, and none of them is conditional. **The critic runs on every spec** —
+**A ticket that touches UI starts in `../plugin-design`, not in an editor.** Run
+its `serve.py` and look at the screen and every state of it that is drawn, then
+read the decision-ledger rows that cover them. The prototype has already answered
+what the screen contains, in what order, and how it behaves empty, loading and
+mid-change — a spec that re-decides any of that is re-deciding it *worse*, with
+less in front of it. Write the spec against what you saw, and where you disagree
+with a drawn decision, say which artboard and why. See **The design** in
+[CLAUDE.md](../CLAUDE.md).
+
+The remaining steps are not conditional either. **The critic runs on every spec** —
 no judgement about whether this one has holes worth finding, because that
 judgement is exactly what the critic exists to distrust. On a spec that only
 transcribes decisions already in `docs/` it comes back in a couple of minutes with
@@ -34,11 +43,15 @@ to reverse or outward-facing: a deploy, a push, a delete, a billed run. **Approv
 a spec is not approval to deploy.**
 
 Trivial edits (a rename, a one-line fix, a follow-up already asked for) need no
-spec. Read-only exploration never needs confirmation.
+spec. Read-only exploration never needs confirmation. A trivial edit to a widget
+still gets a look at the artboard it came from — that is thirty seconds, and it is
+the whole difference between a fix and a drift.
 
-**Never invent when something looks missing — ask.** Search for it first; if it
-still isn't there, surface the gap and wait. A guess gets rewritten against the
-real thing.
+**Never invent when something looks missing — ask.** For anything visual, look in
+`../plugin-design` first: the state you think is undesigned is usually an
+artboard, and the rule you think is missing is usually a decision-ledger row.
+Search the code too; if it still isn't there, surface the gap and wait. A guess
+gets rewritten against the real thing.
 
 ## Worktrees
 

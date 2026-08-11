@@ -1,4 +1,5 @@
 import 'package:core/core.dart';
+import 'package:design/design.dart';
 import 'package:device_preview/device_preview.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -22,9 +23,11 @@ void main() {
 class PosApp extends StatelessWidget {
   const PosApp({super.key});
 
-  /// The tablet the POS is laid out for. Sizes scale against this; layout
-  /// structure still switches on real breakpoints, not on this number.
-  static const Size _designSize = Size(1024, 768);
+  /// iPad Pro 11" (M4) portrait — the device `../plugin-design` draws against.
+  /// Portrait because the POS lives on a counter stand, with the order slab
+  /// anchored under the thumb. Sizes scale against this; layout structure still
+  /// switches on real breakpoints.
+  static const Size _designSize = Size(834, 1194);
 
   @override
   Widget build(BuildContext context) {
@@ -36,9 +39,7 @@ class PosApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         locale: DevicePreview.locale(context),
         builder: DevicePreview.appBuilder,
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1F6FEB)),
-        ),
+        theme: appTheme(),
         home: const _Placeholder(),
       ),
     );

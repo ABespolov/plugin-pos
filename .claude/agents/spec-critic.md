@@ -36,6 +36,12 @@ layering), `FIRESTORE.md` (the realtime path and the silent-failure traps),
 there; cite `file:line`. On an empty or early repo, say plainly which parts of the
 plan you could not ground in code.
 
+**On a UI spec, read `../plugin-design` too** — `screens.jsx` and the artboard
+labels in `index.html`, plus the decision-ledger rows in `STYLE_GUIDE.md` that
+cover them. Two findings live only here: a state that is drawn and the spec does
+not mention, and a decision the spec re-litigates that the ledger already settled
+with a reason. Both read as thorough specs and are the expensive kind of wrong.
+
 ## How to critique
 
 - **Ground every point in the real code.** Read the files the plan touches before

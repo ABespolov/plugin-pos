@@ -117,8 +117,11 @@ the layout already chosen.** `LayoutBuilder` decides two-pane versus stacked;
 `.w` / `.h` / `.sp` never decide anything. A scale factor cannot switch a layout,
 and treating it as if it could turns the tablet POS into a stretched phone.
 
-`designSize` is the device the layout was drawn for — 1024×768 for the POS,
-375×812 for the manager — not a target to scale every surface toward.
+`designSize` is the device `../plugin-design` drew the layout for — 834×1194 for
+the POS (iPad Pro 11" M4, **portrait**) and 390×844 for the manager — not a target
+to scale every surface toward. The POS is portrait because it stands on a counter:
+the menu grid and the order slab stack vertically with the slab under the thumb,
+rather than sitting side by side.
 
 ## Edge cases
 

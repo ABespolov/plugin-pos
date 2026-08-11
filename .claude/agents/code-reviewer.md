@@ -34,6 +34,12 @@ Read these before judging, and cite the specific rule when you flag a breach:
   no premature abstraction, the comment budget.
 - **`docs/AI_SLOP.md`** — the standing lens. Apply it to **every** review.
 - **`docs/TESTING.md`** — which tests are worth demanding.
+- **`../plugin-design/`, for any change that renders something** — `screens.jsx`
+  and the artboards in `index.html` are what the screen is supposed to be,
+  `ui.jsx` is the component contract, `STYLE_GUIDE.md` carries the reasoning, and
+  `tokens.css` is mirrored by `packages/design/lib/src/tokens.dart`. A widget
+  that drops a drawn state, invents one that isn't drawn, or hardcodes a value
+  instead of reading a token is a finding — name the artboard or the token.
 - **The change's spec in `specs/`**, when the caller names a ticket or the branch
   carries one. Its **Acceptance** list is a checklist you verify line by line: an
   unmet line is a finding, and so is a met line that the spec's **Out of scope**

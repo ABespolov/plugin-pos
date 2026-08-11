@@ -5,8 +5,12 @@ history shows a decision taken up front rather than reconstructed afterwards.
 Copy [TEMPLATE.md](TEMPLATE.md) to start one.
 
 ```
-spec → critic → fold findings → commit the spec → implement → reviewer → commit
+prototype → spec → critic → fold findings → commit the spec → implement → reviewer → commit
 ```
+
+A UI ticket is written against the drawn screen, not from scratch: open
+`../plugin-design` first and list the artboards it covers. See
+[docs/WORKFLOW.md](../docs/WORKFLOW.md).
 
 The critic runs on **every** spec, with no judgement call about whether this one
 needs it. If reality contradicts the spec, the code wins and the spec is corrected
