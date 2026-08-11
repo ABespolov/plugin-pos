@@ -34,6 +34,10 @@ Read these before judging, and cite the specific rule when you flag a breach:
   no premature abstraction, the comment budget.
 - **`docs/AI_SLOP.md`** — the standing lens. Apply it to **every** review.
 - **`docs/TESTING.md`** — which tests are worth demanding.
+- **The change's spec in `specs/`**, when the caller names a ticket or the branch
+  carries one. Its **Acceptance** list is a checklist you verify line by line: an
+  unmet line is a finding, and so is a met line that the spec's **Out of scope**
+  said should not exist.
 
 Do not restate those rules back at me — apply them. Where the code contradicts a
 doc, the code wins and the doc is the finding.

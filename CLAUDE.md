@@ -17,6 +17,9 @@ requirement the whole design serves.
 
 ## The docs
 
+Feature work starts with a spec in [specs/](specs/README.md), committed before its
+implementation. The rest of these are standing rules.
+
 | | |
 |---|---|
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Package boundary, Riverpod layering, where a new file goes |
