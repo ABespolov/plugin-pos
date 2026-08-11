@@ -25,6 +25,7 @@ requirement the whole design serves.
 | [docs/AI_SLOP.md](docs/AI_SLOP.md) | What this codebase's own process gets wrong, and how to catch it |
 | [docs/TESTING.md](docs/TESTING.md) | Which tests are worth writing, and how to run them |
 | [docs/WORKFLOW.md](docs/WORKFLOW.md) | Plan gate, the critic/reviewer loop, verifying library APIs |
+| [docs/WORKTREES.md](docs/WORKTREES.md) | One worktree per feature, and the SDK symlink a fresh one lacks |
 
 Read ARCHITECTURE and FIRESTORE before any non-trivial change; the rest apply on
 every change.

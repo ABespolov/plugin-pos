@@ -18,6 +18,17 @@ is not approval to deploy.**
 still isn't there, surface the gap and wait. A guess gets rewritten against the
 real thing.
 
+## One worktree per feature
+
+Any new feature, refactor or non-trivial change starts in its own git worktree,
+not on the shared checkout — two sessions in one directory overwrite each other's
+edits to the same files. This is the default; do it without being asked. A
+one-line fix, a rename or read-only exploration stays on the main checkout.
+
+A fresh worktree in this repo needs no setup — FVM recreates its SDK symlink and
+Flutter resolves the workspace on the first command. See
+[WORKTREES.md](WORKTREES.md).
+
 ## The critic and the reviewer
 
 Two fresh-context agents in [.claude/agents/](../.claude/agents/). They catch what
