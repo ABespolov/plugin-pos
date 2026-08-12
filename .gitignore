@@ -16,3 +16,7 @@ build/
 
 # Generated code IS committed (*.freezed.dart, slang *.g.dart) so the cold path
 # stays `flutter pub get && flutter run`, with no build_runner step.
+
+# What the emulator writes beside firebase.json. The seed export under
+# firebase/seed/ IS committed — it is the local backend's fixture data.
+*-debug.log

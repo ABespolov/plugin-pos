@@ -113,8 +113,26 @@ class Translations$manager$en {
 
 	// Translations
 
-	/// en: 'Menu'
-	String get title => 'Menu';
+	/// en: '(one) {1 item} (other) {{n} items}'
+	String itemCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '1 item',
+		other: '${n} items',
+	);
+
+	/// en: 'No items yet'
+	String get noItems => 'No items yet';
+
+	/// en: '{count} sold out'
+	String soldOutCount({required Object count}) => '${count} sold out';
+
+	/// en: 'Changes show on the POS immediately.'
+	String get livePromise => 'Changes show on the POS immediately.';
+
+	/// en: 'Add your first item and it appears on the counter straight away.'
+	String get emptyHint => 'Add your first item and it appears on the counter straight away.';
+
+	/// en: 'Couldn't load the menu.'
+	String get loadFailed => 'Couldn\'t load the menu.';
 
 	/// en: 'New item'
 	String get newItem => 'New item';
@@ -160,7 +178,12 @@ extension on Translations {
 			'pos.clearOrder' => 'Clear order',
 			'pos.lineRepriced' => ({required Object previous, required Object current}) => 'Was ${previous}, now ${current}',
 			'pos.lineRemoved' => 'No longer on the menu',
-			'manager.title' => 'Menu',
+			'manager.itemCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 item', other: '${n} items', ), 
+			'manager.noItems' => 'No items yet',
+			'manager.soldOutCount' => ({required Object count}) => '${count} sold out',
+			'manager.livePromise' => 'Changes show on the POS immediately.',
+			'manager.emptyHint' => 'Add your first item and it appears on the counter straight away.',
+			'manager.loadFailed' => 'Couldn\'t load the menu.',
 			'manager.newItem' => 'New item',
 			'manager.editItem' => 'Edit item',
 			'manager.fieldName' => 'Name',

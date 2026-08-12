@@ -6,8 +6,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-void main() {
-  LocaleSettings.useDeviceLocale();
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await LocaleSettings.useDeviceLocale();
+  await initialiseFirebase();
   runApp(
     ProviderScope(
       child: TranslationProvider(

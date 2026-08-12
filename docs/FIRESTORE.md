@@ -3,7 +3,9 @@
 All Firestore access lives in its feature's `data/` folder — for the menu, that is
 `packages/core/lib/src/menu/data/`, because both apps read the same collection
 (see [ARCHITECTURE.md](ARCHITECTURE.md)). Raw `Map<String, dynamic>` and string
-field keys never escape it.
+field keys live there and in the model's own `fromMap` / `toMap`, which
+[CODE_STYLE.md](CODE_STYLE.md) keeps in the class body — and nowhere else. Two
+places, both named; a third is a defect.
 
 ## The realtime path
 
@@ -90,7 +92,23 @@ written down instead of discovered twice.
   read. A client writing a field the rules reject, rules permitting a write only
   one role should have, or a tightened read condition no query filters on, is a
   defect in the same change.
-- Reads gated on being signed in; menu writes gated on the manager role.
+- **Reads and writes are gated on being signed in, and on nothing else — there is
+  no manager role.** Neither app has a sign-in screen (`../plugin-design/STYLE_GUIDE.md`
+  lists sign-in and roles under *deliberately not designed*), so both sign in
+  anonymously and are indistinguishable to the backend: the counter tablet holds
+  the same delete privilege as the manager's phone. A rule no build can satisfy is
+  a rule that gets loosened in a panic later, so the rules enforce the item's
+  *shape* instead, which is what protects this collection today. **The trigger to
+  restore the role is the first deploy against a project whose id does not start
+  with `demo-`** — the build flag that moves between them can arrive long before
+  any sign-in UI does.
+- **The rules permit what the current build writes, and not what it might.**
+  A write the client cannot yet make has no rule; the rule lands in the ticket
+  that makes the write, per the line above.
+- **Only a client SDK is subject to the rules.** The emulator's REST endpoint
+  (`/v1/projects/…`) is the admin path and bypasses them entirely — which is why
+  the Emulator UI can seed a collection the app may not create, and why a rules
+  change is verified from the app or the rules playground, never with `curl`.
 - `get()` inside a rule costs a read and is privileged — it is not subject to the
   collection's own read rule. Don't "fix" a rule by loosening the document it
   reads.

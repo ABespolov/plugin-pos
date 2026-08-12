@@ -5,9 +5,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:manager/features/menu/menu_screen.dart';
 
-void main() {
-  LocaleSettings.useDeviceLocale();
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await LocaleSettings.useDeviceLocale();
+  await initialiseFirebase();
   runApp(
     ProviderScope(
       child: TranslationProvider(
@@ -42,19 +45,7 @@ class ManagerApp extends StatelessWidget {
           builder: (context, _) => child!,
         ),
       ),
-      home: const _Placeholder(),
-    );
-  }
-}
-
-class _Placeholder extends StatelessWidget {
-  const _Placeholder();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(t.manager.title)),
-      body: Center(child: Text(t.manager.newItem)),
+      home: const MenuScreen(),
     );
   }
 }

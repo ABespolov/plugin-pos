@@ -18,7 +18,15 @@
     "line_removed": "No longer on the menu"
   },
   "manager": {
-    "title": "Menu",
+    "item_count": {
+      "one": "1 item",
+      "other": "{n} items"
+    },
+    "no_items": "No items yet",
+    "sold_out_count": "{count} sold out",
+    "live_promise": "Changes show on the POS immediately.",
+    "empty_hint": "Add your first item and it appears on the counter straight away.",
+    "load_failed": "Couldn't load the menu.",
     "new_item": "New item",
     "edit_item": "Edit item",
     "field_name": "Name",

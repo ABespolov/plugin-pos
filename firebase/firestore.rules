@@ -1,0 +1,31 @@
+rules_version = '2';
+
+// Deployed with `firebase deploy --only firestore:rules`, and served by the
+// emulator in between. A rules change ships with the client code it governs, so
+// this file permits exactly what this build writes and nothing it might.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    match /menu/{itemId} {
+      // Gated on being signed in and on nothing else. Never on `available`:
+      // rules are not filters, and a read condition the menu query does not
+      // mirror kills `collection('menu').snapshots()` outright — see
+      // docs/FIRESTORE.md.
+      allow read: if signedIn();
+
+      // The sold-out switch, and the whole of it. Constraining the affected keys
+      // says the one thing that matters: this write cannot touch `createdAt`, so
+      // it cannot move the row it is sitting on. Create, delete and an edit of
+      // the other fields arrive with the item sheet that makes them (POS-002);
+      // unlisted is denied already, so nothing here has to say so.
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['available'])
+        && request.resource.data.available is bool;
+    }
+  }
+}

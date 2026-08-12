@@ -40,8 +40,10 @@ packages/core/lib/src/
     domain/menu_item.dart          the entity
     domain/menu_category.dart
     domain/menu_sort.dart          pure rules over a list of items
-  money/money.dart               formatting and parsing minor units — both apps
-  firebase/bootstrap.dart        SDK start-up: options, emulator, settling auth
+    domain/menu_board.dart         the menu as a screen reads it: groups, counts
+  money/money.dart               formatting minor units — both apps
+  firebase/bootstrap.dart        SDK start-up: emulator, settling auth, the uid
+  firebase/firebase_options.dart the demo project's options, hand-written
   i18n/                          slang output
 
 packages/design/lib/src/
@@ -50,6 +52,7 @@ packages/design/lib/src/
 
 apps/manager/lib/
   features/menu/
+    providers/menu_edits.dart      the writes the list makes — the sold-out switch
     providers/menu_editor.dart     the sheet's draft state and its intents
     widgets/item_row.dart          a row of THIS app's list
     widgets/item_group.dart
@@ -80,7 +83,10 @@ apps/pos/lib/
 - **The order lives in `apps/pos`, not in core.** Only the POS has a ticket. Core
   is what is *shared*, not what is *important*.
 - **`domain/` is pure Dart** — no Flutter, no Firebase, no Riverpod. If it needs a
-  widget tree to test, it is not domain.
+  widget tree to test, it is not domain. One exception, and it is the only one:
+  a model imports `cloud_firestore` for `Timestamp`, inside its own `fromMap`.
+  Mapping belongs in the class body (`CODE_STYLE.md`), and the alternative is a
+  second mapping layer whose whole job is unwrapping one class.
 - **A data class and its notifier are separate files.** `domain/order.dart` holds
   the freezed class; `providers/order_notifier.dart` imports it. Putting
   `@freezed` and a notifier in one file drags Riverpod into everything that merely
@@ -152,6 +158,11 @@ types.
 - `ref.watch` in `build` / `Notifier.build` only. `ref.read` in callbacks only.
 - **`AsyncValue.when(data:, loading:, error:)` is the only way to read async
   state.** No `isLoading` ladders, no `state.value!`.
+- **A screen that must show its error passes `skipLoadingOnReload: true`.**
+  Riverpod 3 retries a provider that failed, and while it retries the state is
+  `AsyncLoading` *carrying* the error — so a plain `when` renders the loading
+  branch for as long as the failure lasts, which is a screen that loads for ever
+  instead of saying what went wrong.
 - `select` when you observe a rebuild a widget doesn't need — not preemptively.
 - No global singletons or `static` storage; everything through providers, so a
   test can `overrideWith`.
