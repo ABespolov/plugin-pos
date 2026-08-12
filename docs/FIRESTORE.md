@@ -1,7 +1,9 @@
 # Firestore
 
-All Firestore access lives in `packages/core/lib/src/repositories/`. Raw
-`Map<String, dynamic>` and string field keys never escape it.
+All Firestore access lives in its feature's `data/` folder — for the menu, that is
+`packages/core/lib/src/menu/data/`, because both apps read the same collection
+(see [ARCHITECTURE.md](ARCHITECTURE.md)). Raw `Map<String, dynamic>` and string
+field keys never escape it.
 
 ## The realtime path
 

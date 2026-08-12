@@ -1,5 +1,5 @@
-import 'package:design/src/text_styles.dart';
-import 'package:design/src/tokens.dart';
+import 'package:design/src/theme/text_styles.dart';
+import 'package:design/src/theme/tokens.dart';
 import 'package:flutter/material.dart';
 
 /// Widgets read `AppColors.*` / `AppTextStyles.*` directly; this maps the same

@@ -95,8 +95,9 @@ collection-`if` and collection-`for` in widget trees instead of
 - **300 lines per file, 50 per method.** Exceeded → refactor now.
 - One public widget per file, its private parts beside it.
 - **No top-level pure helpers in a widget file.** If it needs no `BuildContext` or
-  `WidgetRef`, it belongs in `packages/core`. Test: *can I test this without
-  `pumpWidget`?*
+  `WidgetRef`, it belongs in its feature's `domain/` — which is inside the app
+  when only that app has the feature, and in `packages/core` when both do. Test:
+  *can I test this without `pumpWidget`?*
 - In a `State`, declarations run in lifetime order: fields → lifecycle → private
   handlers → `build()` last.
 

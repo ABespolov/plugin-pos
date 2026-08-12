@@ -1,4 +1,4 @@
-import 'package:design/src/tokens.dart';
+import 'package:design/src/theme/tokens.dart';
 import 'package:flutter/widgets.dart';
 
 /// Colour and scaling belong at the call site: `copyWith(color: …)` and `.sp`.

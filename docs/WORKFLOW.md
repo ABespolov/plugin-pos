@@ -5,7 +5,7 @@
 Feature work runs one ticket at a time:
 
 ```
-prototype → spec → critic → fold findings → commit the spec → implement → reviewer → commit
+prototype → spec → critic → fold findings → implement → reviewer → one commit
 ```
 
 **A ticket that touches UI starts in `../plugin-design`, not in an editor.** Run
@@ -23,10 +23,17 @@ judgement is exactly what the critic exists to distrust. On a spec that only
 transcribes decisions already in `docs/` it comes back in a couple of minutes with
 nothing; the cost is in reading findings, and there are none to read.
 
-The spec is committed **before** its implementation, so the history shows a
-decision taken up front rather than reconstructed. It is committed **after** the
-critic, because a commit fixes a decision and re-fixing it two commits later
-throws away the signal.
+**One ticket is one commit** — the spec and the code it produced, together. The
+order that matters is the order of *work*: the spec is written and critiqued
+before a line is implemented, and the reviewer runs before anything is committed.
+Splitting that into two commits buys nothing a reader wants — it makes them open
+one commit for the decision and another for its consequence — and it makes the
+first commit a state the tests never passed in.
+
+**A ticket is a feature, not a layer.** It ends with something that runs: a model
+committed in one ticket and the screen over it three tickets later is two
+half-features and no working software. `docs/ARCHITECTURE.md` organises the code
+the same way, and the tickets follow it.
 
 Branch and commit carry the ticket: `feat/POS-003-…`, `POS-003: …`.
 

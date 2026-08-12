@@ -1,18 +1,24 @@
 # Testing
 
 ```bash
-fvm flutter test packages/core     # the shared logic
-fvm flutter test apps/pos/test     # the boot smoke test
+fvm flutter test packages/core/test   # the shared logic
+fvm flutter test apps/pos/test        # the POS's own feature tests
 ```
 
 Two traps in that command, both of which look like your tests are broken:
 
 - A bare `fvm flutter test` at the root reports `Test directory "test" not found`
   — the root package holds no code. Always name the package.
-- Name the **`test/` directory**, not the app. `fvm flutter test apps/pos` walks
-  into `apps/pos/build/ios/SourcePackages/` and tries to run the vendored Firebase
-  packages' own test suites. The analyzer's `exclude` does not apply to the test
-  runner.
+- Name the **`test/` directory**, never just the package. Naming the package walks
+  into its `build/{ios,macos}/SourcePackages/` and runs the vendored Firebase
+  packages' own suites — hundreds of them, a dozen of which fail to load. The
+  analyzer's `exclude` does not apply to the test runner. This bites
+  `packages/core` as much as the apps: it grew a `build/` of its own the moment it
+  depended on `cloud_firestore`.
+
+**Tests mirror the feature they cover** — `packages/core/test/menu/…`,
+`apps/pos/test/features/order/…`. A test file that has to reach across two
+features is telling you the code does too.
 
 ## Only the tests that catch something
 
