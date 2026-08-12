@@ -23,25 +23,26 @@ void main() {
 class PosApp extends StatelessWidget {
   const PosApp({super.key});
 
-  /// iPad Pro 11" (M4) portrait — the device `../plugin-design` draws against.
-  /// Portrait because the POS lives on a counter stand, with the order slab
-  /// anchored under the thumb. Sizes scale against this; layout structure still
-  /// switches on real breakpoints.
   static const Size _designSize = Size(834, 1194);
 
   @override
   Widget build(BuildContext context) {
-    return ScreenUtilInit(
-      designSize: _designSize,
-      minTextAdapt: true,
-      builder: (context, child) => MaterialApp(
-        title: 'POS',
-        debugShowCheckedModeBanner: false,
-        locale: DevicePreview.locale(context),
-        builder: DevicePreview.appBuilder,
-        theme: appTheme(),
-        home: const _Placeholder(),
+    return MaterialApp(
+      title: 'POS',
+      debugShowCheckedModeBanner: false,
+      locale: DevicePreview.locale(context),
+      theme: appTheme(),
+      // ScreenUtilInit sits INSIDE appBuilder, or it scales against the host
+      // window rather than the device being previewed.
+      builder: (context, child) => DevicePreview.appBuilder(
+        context,
+        ScreenUtilInit(
+          designSize: _designSize,
+          minTextAdapt: true,
+          builder: (context, _) => child!,
+        ),
       ),
+      home: const _Placeholder(),
     );
   }
 }

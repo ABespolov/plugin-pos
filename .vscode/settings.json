@@ -1,0 +1,19 @@
+{
+  // Without this the Dart extension takes the machine's global Flutter (3.35.3
+  // here) instead of the pin in .fvm/fvm_config.json, and the editor reports
+  // errors the command line does not: dot-shorthands "requires SDK 3.9.0",
+  // generated files "do not exist". The path is the gitignored symlink, which
+  // `fvm use` recreates from the committed pin.
+  "dart.flutterSdkPath": ".fvm/flutter_sdk",
+
+  // The SDK lives inside the project, so keep it out of search and watching.
+  "files.exclude": {
+    "**/.fvm/flutter_sdk": true
+  },
+  "files.watcherExclude": {
+    "**/.fvm/flutter_sdk/**": true
+  },
+  "search.exclude": {
+    "**/.fvm/flutter_sdk": true
+  }
+}

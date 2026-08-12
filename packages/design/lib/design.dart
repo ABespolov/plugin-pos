@@ -1,8 +1,23 @@
-/// Design tokens, typefaces, the theme and the domain-free widget atoms.
-///
-/// Both apps import `package:design/design.dart` and nothing under `src/`.
 library;
 
 export 'src/theme/app_theme.dart';
 export 'src/theme/text_styles.dart';
 export 'src/theme/tokens.dart';
+export 'src/widgets/app_card.dart';
+export 'src/widgets/app_chip.dart';
+export 'src/widgets/app_stepper.dart';
+export 'src/widgets/button.dart';
+export 'src/widgets/closing_row.dart';
+export 'src/widgets/field.dart';
+export 'src/widgets/heading.dart';
+export 'src/widgets/label.dart';
+export 'src/widgets/live_dot.dart';
+export 'src/widgets/live_edge.dart';
+export 'src/widgets/money.dart';
+export 'src/widgets/pressable.dart';
+export 'src/widgets/rule.dart';
+export 'src/widgets/sheet.dart';
+export 'src/widgets/sheet_head.dart';
+export 'src/widgets/slab.dart';
+export 'src/widgets/tag.dart';
+export 'src/widgets/toggle.dart';

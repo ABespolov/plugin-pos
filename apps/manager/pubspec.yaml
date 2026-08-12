@@ -14,8 +14,8 @@ dependencies:
     path: ../../packages/core
   design:
     path: ../../packages/design
-  cupertino_icons: ^1.0.8
   firebase_core: ^4.0.0
+  flutter_lucide: ^1.11.0
   device_preview: ^1.3.1
   flutter_riverpod: ^3.4.2
   flutter_screenutil: ^5.9.3

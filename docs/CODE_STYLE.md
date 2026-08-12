@@ -114,9 +114,21 @@ collection-`if` and collection-`for` in widget trees instead of
 ## Responsive layout
 
 **Layout is chosen by a breakpoint; `flutter_screenutil` only scales sizes inside
-the layout already chosen.** `LayoutBuilder` decides two-pane versus stacked;
-`.w` / `.h` / `.sp` never decide anything. A scale factor cannot switch a layout,
-and treating it as if it could turns the tablet POS into a stretched phone.
+the layout already chosen.** `LayoutBuilder` decides two-pane versus stacked; a
+scale factor never decides anything. A scale factor cannot switch a layout, and
+treating it as if it could turns the tablet POS into a stretched phone.
+
+**One operator: `.r`.** Every size, radius, inset and font size is scaled with it
+— `n * min(scaleWidth, scaleHeight)`, so nothing is stretched on one axis. `.w`
+and `.h` scale per axis and are not used here: they turn a circular dot into an
+oval and a square target into a rectangle. `TextStyle.r` does the same for a
+font size.
+
+Two traps come with it, both silent. `.r` cannot appear in a `const` expression,
+so a widget that scales is not `const` — and a **`static` field** holding a
+scaled value freezes at the scale it was first read at, which is why those are
+getters. And `ScreenUtilInit` belongs *inside* `DevicePreview.appBuilder`, or the
+preview scales against the host window instead of the device being previewed.
 
 `designSize` is the device `../plugin-design` drew the layout for — 834×1194 for
 the POS (iPad Pro 11" M4, **portrait**) and 390×844 for the manager — not a target
@@ -178,23 +190,33 @@ Finish this sentence before writing one:
 Both blanks need something concrete. "Wouldn't understand the design" is a **fail:
 delete it.** Understanding is not the bar; a prevented wrong edit is.
 
-**Budget: one line. No file headers.** If it needs more room it is not a comment —
-carry it in a name, a type, or a test.
-
-**Only these four survive:**
+**Only two survive:**
 
 1. A platform or third-party quirk the code cannot express.
-2. A trap where the obvious edit is silently wrong.
-3. An invariant enforced in a *different* file.
-4. A magic number tuned against something named elsewhere.
+2. A trap where the obvious edit is **silently** wrong — nothing throws, the
+   result is just incorrect.
+
+**The why lives elsewhere, and copying it here is the failure mode.** Why a tile
+is 84 tall, why sold out takes the price's place, why one hue means "just
+changed" — that is `../plugin-design/STYLE_GUIDE.md`, and it is the source of
+truth. A paraphrase in Dart is a second copy that drifts, and it is where comment
+volume actually comes from. Same for a rule in `docs/`: name the doc, never
+restate it.
+
+**No class, widget or file doc comments.** The name and the parameter list say
+what a thing is. A `///` earns its line only where the contract is invisible from
+the signature — what a null parameter means, what the caller must do afterwards.
 
 Everything else goes — restatement of the identifier, narration of the line below,
 section banners, a visible default, an explanation of a well-known API, a list of
-call sites. A `///` earns its line only when the contract is not visible from the
-signature.
+call sites, an essay about a colour.
 
-**A rule belongs in `docs/`, not in every file that obeys it.** At most, name the
-doc.
+**One line. Never two.** A comment that needs a second line is not a comment —
+carry it in a name, a type, a test or the commit message. And it is written only
+when the code **cannot** carry it at all: if a rename, a named constant or a
+smaller function would say the same thing, do that instead and write nothing.
+
+A file with more than one or two of them is a file to re-read, not to annotate.
 
 **Archaeology gets deleted, not updated** — "predates", "used to", "the former X".
 `git log -S` is exact. When such a comment apologises for an identifier, the fix
@@ -203,5 +225,3 @@ is the rename.
 **A repair gets no commentary.** Write what the code would have carried had it
 been right the first time. Why a bug is gone belongs in the commit message and the
 test name.
-
-Past ~10% of added lines being comments, cut before handing back.

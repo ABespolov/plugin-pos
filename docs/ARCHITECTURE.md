@@ -103,9 +103,10 @@ to **that domain's feature**, in the app that renders it, even though
 because a browser has one script; we have a rule instead: *if its name contains a
 word from the data model, it is not an atom.*
 
-`design` depends on `flutter` and nothing else. `flutter_screenutil` deliberately
-is not a dependency — scaling is `.sp` at a call site, inside a layout the app has
-already chosen.
+`design` depends on `flutter`, `flutter_lucide` (the icon face the design names)
+and `flutter_screenutil`. The last one is not optional here: an atom owns its own
+dimensions, so the call site for a control's height *is* inside the atom. Every
+size, radius and font size in this package is written `.r`.
 
 ## Layer order inside a feature
 

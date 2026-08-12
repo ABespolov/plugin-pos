@@ -8,7 +8,10 @@ build/
 
 # Editor / OS
 .idea/
-.vscode/
+# Committed, because it is what points the editor at the FVM pin — without it
+# the analyser reports errors `fvm flutter analyze` does not.
+.vscode/*
+!.vscode/settings.json
 .DS_Store
 
 # Generated code IS committed (*.freezed.dart, slang *.g.dart) so the cold path

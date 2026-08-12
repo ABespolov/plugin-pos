@@ -23,22 +23,26 @@ void main() {
 class ManagerApp extends StatelessWidget {
   const ManagerApp({super.key});
 
-  /// The phone `../plugin-design` draws against.
   static const Size _designSize = Size(390, 844);
 
   @override
   Widget build(BuildContext context) {
-    return ScreenUtilInit(
-      designSize: _designSize,
-      minTextAdapt: true,
-      builder: (context, child) => MaterialApp(
-        title: 'Manager',
-        debugShowCheckedModeBanner: false,
-        locale: DevicePreview.locale(context),
-        builder: DevicePreview.appBuilder,
-        theme: appTheme(),
-        home: const _Placeholder(),
+    return MaterialApp(
+      title: 'Manager',
+      debugShowCheckedModeBanner: false,
+      locale: DevicePreview.locale(context),
+      theme: appTheme(),
+      // ScreenUtilInit sits INSIDE appBuilder, or it scales against the host
+      // window rather than the device being previewed.
+      builder: (context, child) => DevicePreview.appBuilder(
+        context,
+        ScreenUtilInit(
+          designSize: _designSize,
+          minTextAdapt: true,
+          builder: (context, _) => child!,
+        ),
       ),
+      home: const _Placeholder(),
     );
   }
 }
