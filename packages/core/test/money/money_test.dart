@@ -20,4 +20,44 @@ void main() {
       expect(formatMoney(-50), r'-$0.50');
     });
   });
+
+  group('parseMoney', () {
+    test('a price is read the way it is typed', () {
+      expect(parseMoney('4.50'), 450);
+      expect(parseMoney('4,50'), 450);
+      expect(parseMoney(' 4.50 '), 450);
+      expect(parseMoney('4'), 400);
+    });
+
+    test('one decimal is tens, not units', () {
+      // Unpadded, the fraction parses as 5 and this stores $4.05.
+      expect(parseMoney('4.5'), 450);
+    });
+
+    test('a price no double can hold is exact', () {
+      // 4.35 * 100 is 434.99999999999994, which truncates to $4.34.
+      expect(parseMoney('4.35'), 435);
+    });
+
+    test('what is not a price is null', () {
+      for (final input in [
+        '',
+        'abc',
+        '0',
+        '0.00',
+        '-1',
+        '4.567',
+        '4.',
+        '1e3',
+        '1234567',
+      ]) {
+        expect(parseMoney(input), isNull, reason: input);
+      }
+    });
+
+    test('the field round-trips through the amount, not the money', () {
+      expect(parseMoney(formatAmount(1205)), 1205);
+      expect(parseMoney(formatMoney(1205)), isNull);
+    });
+  });
 }

@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:core/src/firebase/bootstrap.dart';
+import 'package:core/src/menu/domain/menu_category.dart';
 import 'package:core/src/menu/domain/menu_item.dart';
 import 'package:core/src/menu/domain/menu_sort.dart';
 import 'package:riverpod/riverpod.dart';
@@ -30,6 +31,33 @@ class FirestoreMenuRepository {
   /// last, so every toggled item would move to the end of its group.
   Future<void> setAvailability({required String id, required bool available}) =>
       _menu.doc(id).update({'available': available});
+
+  Future<void> addItem({
+    required String name,
+    required int price,
+    required MenuCategory category,
+  }) => _menu.add({
+    'name': name,
+    'price': price,
+    'category': category.wire,
+    'available': true,
+    'createdAt': FieldValue.serverTimestamp(),
+  });
+
+  /// `.set()` here would recreate an item deleted from another device while
+  /// this sheet was open.
+  Future<void> editItem({
+    required String id,
+    required String name,
+    required int price,
+    required MenuCategory category,
+  }) => _menu.doc(id).update({
+    'name': name,
+    'price': price,
+    'category': category.wire,
+  });
+
+  Future<void> removeItem(String id) => _menu.doc(id).delete();
 }
 
 final firestoreProvider = Provider<FirebaseFirestore>(

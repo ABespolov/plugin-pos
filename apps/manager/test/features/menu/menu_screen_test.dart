@@ -52,16 +52,20 @@ void main() {
     expect(find.text(t.manager.livePromise), findsOneWidget);
   });
 
-  testWidgets('no row advertises an editor this build does not have', (
+  testWidgets('every row opens the sheet, and so does the button', (
     tester,
   ) async {
     await _pump(tester, Stream.value([_item('Latte')]));
 
-    expect(find.byIcon(LucideIcons.chevron_right), findsNothing);
-    expect(find.text(t.manager.newItem), findsNothing);
+    expect(find.byIcon(LucideIcons.chevron_right), findsOneWidget);
+    expect(find.text(t.manager.newItem), findsOneWidget);
+
+    await tester.tap(find.text('Latte'));
+    await tester.pumpAndSettle();
+    expect(find.text(t.manager.saveChanges), findsOneWidget);
   });
 
-  testWidgets('an empty menu says what to do and promises nothing', (
+  testWidgets('an empty menu says what to do and still offers the way in', (
     tester,
   ) async {
     await _pump(tester, Stream.value(const []));
@@ -69,6 +73,7 @@ void main() {
     expect(find.text(t.manager.noItems), findsOneWidget);
     expect(find.text(t.manager.emptyHint), findsOneWidget);
     expect(find.text(t.manager.livePromise), findsNothing);
+    expect(find.text(t.manager.newItem), findsOneWidget);
   });
 
   testWidgets('a dead listener says so rather than loading forever', (
@@ -78,6 +83,8 @@ void main() {
 
     expect(find.text(t.manager.loadFailed), findsOneWidget);
     expect(find.text(t.common.retry), findsOneWidget);
+    // Creating into a menu that failed to load is a write with nowhere to land.
+    expect(find.text(t.manager.newItem), findsNothing);
   });
 
   testWidgets('before the first snapshot there is no count and no list', (
@@ -87,5 +94,6 @@ void main() {
 
     expect(find.text(t.manager.noItems), findsNothing);
     expect(find.byType(ListView), findsNothing);
+    expect(find.text(t.manager.newItem), findsNothing);
   });
 }

@@ -8,9 +8,9 @@ class ItemRow extends StatelessWidget {
     required this.name,
     required this.price,
     required this.isAvailable,
+    required this.onOpen,
     super.key,
     this.isLeaving = false,
-    this.onOpen,
     this.onToggleAvailability,
   });
 
@@ -21,23 +21,21 @@ class ItemRow extends StatelessWidget {
   final String price;
   final bool isAvailable;
   final bool isLeaving;
-  final VoidCallback? onOpen;
+  final VoidCallback onOpen;
   final VoidCallback? onToggleAvailability;
 
   @override
   Widget build(BuildContext context) {
-    // Pressable reads a null callback as disabled and greys its child; a row
-    // with nowhere to open is inert, not disabled. POS-002 deletes this branch.
     return ClosingRow(
       isLeaving: isLeaving,
-      child: onOpen == null
-          ? _row(isHovered: false)
-          : Pressable(
-              borderRadius: BorderRadius.zero,
-              onPressed: isLeaving ? null : onOpen,
-              semanticLabel: name,
-              builder: (context, isHovered) => _row(isHovered: isHovered),
-            ),
+      child: Pressable(
+        borderRadius: BorderRadius.zero,
+        // Not nulled while leaving: Pressable reads that as disabled and greys
+        // the row on the frame it starts closing. ClosingRow takes the taps.
+        onPressed: onOpen,
+        semanticLabel: name,
+        builder: (context, isHovered) => _row(isHovered: isHovered),
+      ),
     );
   }
 
@@ -71,14 +69,12 @@ class ItemRow extends StatelessWidget {
           onChanged: onToggleAvailability,
           semanticLabel: '$name available',
         ),
-        if (onOpen != null) ...[
-          SizedBox(width: AppSpacing.s12.r),
-          Icon(
-            LucideIcons.chevron_right,
-            size: _chevronSize.r,
-            color: AppColors.inkFaint,
-          ),
-        ],
+        SizedBox(width: AppSpacing.s12.r),
+        Icon(
+          LucideIcons.chevron_right,
+          size: _chevronSize.r,
+          color: AppColors.inkFaint,
+        ),
       ],
     ),
   );

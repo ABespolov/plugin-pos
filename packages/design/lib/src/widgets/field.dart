@@ -2,6 +2,7 @@ import 'package:design/src/theme/text_styles.dart';
 import 'package:design/src/theme/tokens.dart';
 import 'package:design/src/widgets/label.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class Field extends StatelessWidget {
@@ -13,6 +14,7 @@ class Field extends StatelessWidget {
     this.hintText,
     this.prefix,
     this.keyboardType,
+    this.inputFormatters,
     this.errorText,
     this.onChanged,
   });
@@ -25,6 +27,7 @@ class Field extends StatelessWidget {
   final String? prefix;
 
   final TextInputType? keyboardType;
+  final List<TextInputFormatter>? inputFormatters;
   final String? errorText;
   final ValueChanged<String>? onChanged;
 
@@ -54,7 +57,9 @@ class Field extends StatelessWidget {
               if (prefix case final currency?) ...[
                 Text(
                   currency,
-                  style: AppTextStyles.body.r.copyWith(color: AppColors.inkSoft),
+                  style: AppTextStyles.body.r.copyWith(
+                    color: AppColors.inkSoft,
+                  ),
                 ),
                 SizedBox(width: AppSpacing.s4.r),
               ],
@@ -63,6 +68,7 @@ class Field extends StatelessWidget {
                   controller: controller,
                   focusNode: focusNode,
                   keyboardType: keyboardType,
+                  inputFormatters: inputFormatters,
                   onChanged: onChanged,
                   autocorrect: false,
                   cursorColor: AppColors.ink,

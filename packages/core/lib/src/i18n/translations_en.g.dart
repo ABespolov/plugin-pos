@@ -65,9 +65,6 @@ class Translations$common$en {
 	/// en: 'Cancel'
 	String get cancel => 'Cancel';
 
-	/// en: 'Save'
-	String get save => 'Save';
-
 	/// en: 'Delete'
 	String get delete => 'Delete';
 }
@@ -137,23 +134,44 @@ class Translations$manager$en {
 	/// en: 'New item'
 	String get newItem => 'New item';
 
-	/// en: 'Edit item'
-	String get editItem => 'Edit item';
+	/// en: 'Add item'
+	String get addItem => 'Add item';
+
+	/// en: 'Save changes'
+	String get saveChanges => 'Save changes';
 
 	/// en: 'Name'
 	String get fieldName => 'Name';
 
+	/// en: 'Flat White…'
+	String get namePlaceholder => 'Flat White…';
+
 	/// en: 'Price'
 	String get fieldPrice => 'Price';
+
+	/// en: '0.00…'
+	String get pricePlaceholder => '0.00…';
 
 	/// en: 'Category'
 	String get fieldCategory => 'Category';
 
+	/// en: 'Delete item'
+	String get deleteItem => 'Delete item';
+
 	/// en: 'Delete {name}?'
 	String deleteConfirm({required Object name}) => 'Delete ${name}?';
 
-	/// en: 'Enter a price like 3.50'
-	String get invalidPrice => 'Enter a price like 3.50';
+	/// en: 'It leaves the counter immediately. This cannot be undone.'
+	String get deleteWarning => 'It leaves the counter immediately. This cannot be undone.';
+
+	/// en: 'Give the item a name.'
+	String get nameMissing => 'Give the item a name.';
+
+	/// en: 'There is already an item with this name.'
+	String get nameTaken => 'There is already an item with this name.';
+
+	/// en: 'Enter a price, like 4.50.'
+	String get priceInvalid => 'Enter a price, like 4.50.';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -168,7 +186,6 @@ extension on Translations {
 			'common.available' => 'Available',
 			'common.retry' => 'Try again',
 			'common.cancel' => 'Cancel',
-			'common.save' => 'Save',
 			'common.delete' => 'Delete',
 			'pos.title' => 'Order',
 			'pos.menuEmpty' => 'The menu is empty',
@@ -185,12 +202,19 @@ extension on Translations {
 			'manager.emptyHint' => 'Add your first item and it appears on the counter straight away.',
 			'manager.loadFailed' => 'Couldn\'t load the menu.',
 			'manager.newItem' => 'New item',
-			'manager.editItem' => 'Edit item',
+			'manager.addItem' => 'Add item',
+			'manager.saveChanges' => 'Save changes',
 			'manager.fieldName' => 'Name',
+			'manager.namePlaceholder' => 'Flat White…',
 			'manager.fieldPrice' => 'Price',
+			'manager.pricePlaceholder' => '0.00…',
 			'manager.fieldCategory' => 'Category',
+			'manager.deleteItem' => 'Delete item',
 			'manager.deleteConfirm' => ({required Object name}) => 'Delete ${name}?',
-			'manager.invalidPrice' => 'Enter a price like 3.50',
+			'manager.deleteWarning' => 'It leaves the counter immediately. This cannot be undone.',
+			'manager.nameMissing' => 'Give the item a name.',
+			'manager.nameTaken' => 'There is already an item with this name.',
+			'manager.priceInvalid' => 'Enter a price, like 4.50.',
 			_ => null,
 		};
 	}

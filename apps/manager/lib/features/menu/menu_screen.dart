@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:core/core.dart';
 import 'package:design/design.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:manager/features/menu/item_sheet.dart';
 import 'package:manager/features/menu/providers/menu_edits.dart';
 import 'package:manager/features/menu/widgets/item_group.dart';
 import 'package:manager/features/menu/widgets/item_row.dart';
@@ -26,30 +28,105 @@ class MenuScreen extends ConsumerWidget {
               loading: () => const SizedBox.expand(),
               error: (error, stack) =>
                   _LoadFailed(onRetry: () => ref.invalidate(uidProvider)),
-              // Derived here rather than in a provider over menuProvider:
-              // AsyncValue.whenData drops the error a retrying provider carries.
-              data: (items) => _Menu(board: MenuBoard.of(items)),
+              data: (items) => _Menu(items: items),
             ),
       ),
     );
   }
 }
 
-class _Menu extends StatelessWidget {
-  const _Menu({required this.board});
+class _Menu extends ConsumerStatefulWidget {
+  const _Menu({required this.items});
 
-  final MenuBoard board;
+  final List<MenuItem> items;
+
+  @override
+  ConsumerState<_Menu> createState() => _MenuState();
+}
+
+class _MenuState extends ConsumerState<_Menu> {
+  final Set<String> _leaving = {};
+
+  // Not in build(), which runs again on every step of a delete.
+  late MenuBoard _board;
+
+  @override
+  void initState() {
+    super.initState();
+    _board = MenuBoard.of(widget.items);
+  }
+
+  @override
+  void didUpdateWidget(_Menu oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.items != oldWidget.items) {
+      _board = MenuBoard.of(widget.items);
+    }
+  }
+
+  Future<void> _openSheet(MenuItem? item) async {
+    // Read before the sheet, not after: this screen can be gone by the time it
+    // closes, and a confirmed delete still has to be written.
+    final edits = ref.read(menuEditsProvider.notifier);
+    final result = await Sheet.show<ItemSheetResult>(
+      context,
+      builder: (context) => ItemSheet(menu: widget.items, item: item),
+    );
+
+    switch (result) {
+      case SaveItem(:final id, :final name, :final price, :final category):
+        unawaited(
+          edits.submit(id: id, name: name, price: price, category: category),
+        );
+      case DeleteItem():
+        if (item case final existing?) {
+          await _closeRowThenDelete(edits, existing.id);
+        }
+      case null:
+        break;
+    }
+  }
+
+  /// The sheet leaves, then the row closes, then the delete goes — a row that
+  /// left before the write would come back when the snapshot did.
+  Future<void> _closeRowThenDelete(MenuEdits edits, String id) async {
+    await Future<void>.delayed(AppMotion.ui);
+    if (mounted) setState(() => _leaving.add(id));
+    await Future<void>.delayed(AppMotion.ui);
+
+    await edits.remove(id);
+    if (!mounted) return;
+    setState(() => _leaving.remove(id));
+  }
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Header(board: board),
+        _Header(board: _board),
         Expanded(
-          child: board.isEmpty
+          child: _board.isEmpty
               ? const _EmptyMenu()
-              : _Groups(groups: board.groups),
+              : _Groups(
+                  groups: _board.groups,
+                  leaving: _leaving,
+                  onOpen: _openSheet,
+                ),
+        ),
+        Padding(
+          padding: EdgeInsets.fromLTRB(
+            AppSpacing.screenPhone.r,
+            AppSpacing.s16.r,
+            AppSpacing.screenPhone.r,
+            AppSpacing.s40.r,
+          ),
+          child: Button(
+            label: t.manager.newItem,
+            icon: LucideIcons.plus,
+            isFullWidth: true,
+            onPressed: () => unawaited(_openSheet(null)),
+          ),
         ),
       ],
     );
@@ -106,9 +183,15 @@ class _Header extends StatelessWidget {
 }
 
 class _Groups extends ConsumerWidget {
-  const _Groups({required this.groups});
+  const _Groups({
+    required this.groups,
+    required this.leaving,
+    required this.onOpen,
+  });
 
   final List<MenuGroup> groups;
+  final Set<String> leaving;
+  final ValueChanged<MenuItem> onOpen;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -125,6 +208,8 @@ class _Groups extends ConsumerWidget {
                   name: item.name,
                   price: formatMoney(item.price),
                   isAvailable: item.available,
+                  isLeaving: leaving.contains(item.id),
+                  onOpen: () => onOpen(item),
                   onToggleAvailability: () => unawaited(
                     ref.read(menuEditsProvider.notifier).setAvailability(item),
                   ),

@@ -21,6 +21,24 @@ class _StubRepository implements FirestoreMenuRepository {
     required String id,
     required bool available,
   }) async {}
+
+  @override
+  Future<void> addItem({
+    required String name,
+    required int price,
+    required MenuCategory category,
+  }) async {}
+
+  @override
+  Future<void> editItem({
+    required String id,
+    required String name,
+    required int price,
+    required MenuCategory category,
+  }) async {}
+
+  @override
+  Future<void> removeItem(String id) async {}
 }
 
 ProviderContainer _container(Stream<String?> uid) {

@@ -10,6 +10,53 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    function validName(name) {
+      return name is string && name.size() > 0 && name.size() <= 60;
+    }
+
+    // The ceiling is parseMoney's six digits, in minor units.
+    function validPrice(price) {
+      return price is int && price > 0 && price <= 99999999;
+    }
+
+    // MenuCategory.wire — rules cannot read the enum, so a fifth category is a
+    // change in both files.
+    function validCategory(category) {
+      return category in ['coffee', 'tea', 'pastry', 'cold'];
+    }
+
+    function isNewItem() {
+      let item = request.resource.data;
+      let fields = ['name', 'price', 'category', 'available', 'createdAt'];
+      return item.keys().hasOnly(fields) && item.keys().hasAll(fields)
+        && validName(item.name)
+        && validPrice(item.price)
+        && validCategory(item.category)
+        && item.available == true
+        && item.createdAt == request.time;
+    }
+
+    // Deliberately not gated on the other three fields: `hasOnly` already proves
+    // this write touches none of them, and the Emulator UI seeds through the
+    // admin path — a fixture that fails validName would otherwise be a row whose
+    // switch is dead for ever.
+    function isAvailabilityFlip() {
+      return request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['available'])
+        && request.resource.data.available is bool;
+    }
+
+    // `createdAt` and `available` are absent from the keys, which is how the
+    // sheet is kept from moving a row or reviving a sold-out item.
+    function isFieldEdit() {
+      let item = request.resource.data;
+      return item.diff(resource.data).affectedKeys()
+               .hasOnly(['name', 'price', 'category'])
+        && validName(item.name)
+        && validPrice(item.price)
+        && validCategory(item.category);
+    }
+
     match /menu/{itemId} {
       // Gated on being signed in and on nothing else. Never on `available`:
       // rules are not filters, and a read condition the menu query does not
@@ -17,15 +64,9 @@ service cloud.firestore {
       // docs/FIRESTORE.md.
       allow read: if signedIn();
 
-      // The sold-out switch, and the whole of it. Constraining the affected keys
-      // says the one thing that matters: this write cannot touch `createdAt`, so
-      // it cannot move the row it is sitting on. Create, delete and an edit of
-      // the other fields arrive with the item sheet that makes them (POS-002);
-      // unlisted is denied already, so nothing here has to say so.
-      allow update: if signedIn()
-        && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['available'])
-        && request.resource.data.available is bool;
+      allow create: if signedIn() && isNewItem();
+      allow update: if signedIn() && (isAvailabilityFlip() || isFieldEdit());
+      allow delete: if signedIn();
     }
   }
 }

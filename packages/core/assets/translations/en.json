@@ -4,7 +4,6 @@
     "available": "Available",
     "retry": "Try again",
     "cancel": "Cancel",
-    "save": "Save",
     "delete": "Delete"
   },
   "pos": {
@@ -28,11 +27,18 @@
     "empty_hint": "Add your first item and it appears on the counter straight away.",
     "load_failed": "Couldn't load the menu.",
     "new_item": "New item",
-    "edit_item": "Edit item",
+    "add_item": "Add item",
+    "save_changes": "Save changes",
     "field_name": "Name",
+    "name_placeholder": "Flat White…",
     "field_price": "Price",
+    "price_placeholder": "0.00…",
     "field_category": "Category",
+    "delete_item": "Delete item",
     "delete_confirm": "Delete {name}?",
-    "invalid_price": "Enter a price like 3.50"
+    "delete_warning": "It leaves the counter immediately. This cannot be undone.",
+    "name_missing": "Give the item a name.",
+    "name_taken": "There is already an item with this name.",
+    "price_invalid": "Enter a price, like 4.50."
   }
 }

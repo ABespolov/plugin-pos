@@ -1,5 +1,5 @@
 import 'package:design/src/theme/tokens.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class Sheet extends StatelessWidget {
@@ -33,7 +33,8 @@ class Sheet extends StatelessWidget {
         barrierDismissible: false,
         transitionDuration: AppMotion.sheet,
         reverseTransitionDuration: AppMotion.ui,
-        pageBuilder: (context, animation, secondaryAnimation) => builder(context),
+        pageBuilder: (context, animation, secondaryAnimation) =>
+            builder(context),
       ),
     );
   }
@@ -47,9 +48,7 @@ class Sheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final route = ModalRoute.of(context)!;
-    final curved = route.animation!.drive(
-      CurveTween(curve: AppMotion.easeOut),
-    );
+    final curved = route.animation!.drive(CurveTween(curve: AppMotion.easeOut));
 
     return Stack(
       children: [
@@ -70,37 +69,55 @@ class Sheet extends StatelessWidget {
             position: curved.drive(
               Tween(begin: const Offset(0, 1), end: Offset.zero),
             ),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                borderRadius: BorderRadius.vertical(
-                  top: Radius.circular(AppRadii.extraLarge.r),
-                ),
-                boxShadow: AppShadows.sheet,
+            child: Padding(
+              // A Scaffold consumes the keyboard's inset for its own subtree,
+              // which this route is not part of.
+              padding: EdgeInsets.only(
+                bottom: MediaQuery.viewInsetsOf(context).bottom,
               ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (hasHandle)
-                    Padding(
-                      padding: EdgeInsets.only(
-                        top: AppSpacing.s8.r,
-                        bottom: AppSpacing.s4.r,
-                      ),
-                      child: Container(
-                        width: _handleWidth.r,
-                        height: _handleHeight.r,
-                        decoration: BoxDecoration(
-                          color: AppColors.lineStrong,
-                          borderRadius: BorderRadius.circular(AppRadii.pill.r),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: AppColors.surface,
+                  borderRadius: BorderRadius.vertical(
+                    top: Radius.circular(AppRadii.extraLarge.r),
+                  ),
+                  boxShadow: AppShadows.sheet,
+                ),
+                // A route of its own, so the app's Scaffold is not above it and
+                // a TextField in the body has no Material to sit on.
+                child: Material(
+                  type: MaterialType.transparency,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (hasHandle)
+                        Padding(
+                          padding: EdgeInsets.only(
+                            top: AppSpacing.s8.r,
+                            bottom: AppSpacing.s4.r,
+                          ),
+                          child: Container(
+                            width: _handleWidth.r,
+                            height: _handleHeight.r,
+                            decoration: BoxDecoration(
+                              color: AppColors.lineStrong,
+                              borderRadius: BorderRadius.circular(
+                                AppRadii.pill.r,
+                              ),
+                            ),
+                          ),
+                        ),
+                      // Flexible, or the body is laid out against the unbounded
+                      // height a Column hands a non-flex child and cannot scroll.
+                      Flexible(
+                        child: Padding(
+                          padding: isPadded ? _bodyPadding : EdgeInsets.zero,
+                          child: child,
                         ),
                       ),
-                    ),
-                  Padding(
-                    padding: isPadded ? _bodyPadding : EdgeInsets.zero,
-                    child: child,
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
           ),

@@ -5,19 +5,40 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:manager/features/menu/providers/menu_edits.dart';
 
 class _RecordingRepository implements FirestoreMenuRepository {
-  final List<({String id, bool available})> writes = [];
+  final List<String> calls = [];
   Object? failWith;
 
   @override
-  Future<void> setAvailability({required String id, required bool available}) {
-    writes.add((id: id, available: available));
+  Future<void> setAvailability({required String id, required bool available}) =>
+      _record('available $id $available');
+
+  @override
+  Future<void> addItem({
+    required String name,
+    required int price,
+    required MenuCategory category,
+  }) => _record('add $name $price ${category.wire}');
+
+  @override
+  Future<void> editItem({
+    required String id,
+    required String name,
+    required int price,
+    required MenuCategory category,
+  }) => _record('edit $id $name $price ${category.wire}');
+
+  @override
+  Future<void> removeItem(String id) => _record('remove $id');
+
+  @override
+  Stream<List<MenuItem>> watchMenu() => const Stream.empty();
+
+  Future<void> _record(String call) {
+    calls.add(call);
     return failWith == null
         ? Future<void>.value()
         : Future<void>.error(failWith!);
   }
-
-  @override
-  Stream<List<MenuItem>> watchMenu() => const Stream.empty();
 }
 
 const _item = MenuItem(
@@ -46,28 +67,55 @@ void main() {
         .setAvailability(_item.copyWith(available: false));
     await container.read(menuEditsProvider.notifier).setAvailability(_item);
 
-    expect(repository.writes, [
-      (id: 'espresso', available: true),
-      (id: 'espresso', available: false),
+    expect(repository.calls, [
+      'available espresso true',
+      'available espresso false',
     ]);
   });
 
-  test('a rejected write is reported, not thrown at the row', () async {
+  test('the id decides whether a submit adds or edits', () async {
+    final repository = _RecordingRepository();
+    final edits = _container(repository).read(menuEditsProvider.notifier);
+
+    await edits.submit(
+      name: 'Cortado',
+      price: 400,
+      category: MenuCategory.coffee,
+    );
+    await edits.submit(
+      id: 'espresso',
+      name: 'Espresso',
+      price: 325,
+      category: MenuCategory.tea,
+    );
+    await edits.remove('espresso');
+
+    expect(repository.calls, [
+      'add Cortado 400 coffee',
+      'edit espresso Espresso 325 tea',
+      'remove espresso',
+    ]);
+  });
+
+  test('a rejected write is reported, not thrown at the caller', () async {
     // The row calls this through `unawaited`, so an escaping rejection would
     // land in the zone with nothing to catch it. Firestore rolling the local
     // write back is what the manager sees.
     final repository = _RecordingRepository()..failWith = StateError('denied');
-    final container = _container(repository);
+    final edits = _container(repository).read(menuEditsProvider.notifier);
 
     final reported = <Object>[];
     final previous = FlutterError.onError;
     FlutterError.onError = (details) => reported.add(details.exception);
     addTearDown(() => FlutterError.onError = previous);
 
+    await expectLater(edits.setAvailability(_item), completes);
     await expectLater(
-      container.read(menuEditsProvider.notifier).setAvailability(_item),
+      edits.submit(name: 'Cortado', price: 400, category: MenuCategory.coffee),
       completes,
     );
-    expect(reported, [isA<StateError>()]);
+    await expectLater(edits.remove('espresso'), completes);
+
+    expect(reported, hasLength(3));
   });
 }

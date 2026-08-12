@@ -41,7 +41,7 @@ packages/core/lib/src/
     domain/menu_category.dart
     domain/menu_sort.dart          pure rules over a list of items
     domain/menu_board.dart         the menu as a screen reads it: groups, counts
-  money/money.dart               formatting minor units — both apps
+  money/money.dart               formatting and parsing minor units — both apps
   firebase/bootstrap.dart        SDK start-up: emulator, settling auth, the uid
   firebase/firebase_options.dart the demo project's options, hand-written
   i18n/                          slang output
@@ -52,8 +52,8 @@ packages/design/lib/src/
 
 apps/manager/lib/
   features/menu/
-    providers/menu_edits.dart      the writes the list makes — the sold-out switch
-    providers/menu_editor.dart     the sheet's draft state and its intents
+    domain/item_validation.dart    the form's rules — only this app has a form
+    providers/menu_edits.dart      every write this app makes
     widgets/item_row.dart          a row of THIS app's list
     widgets/item_group.dart
     menu_screen.dart
@@ -124,7 +124,10 @@ Widget → Notifier (providers/) → Repository (data/)
   notifier gives them. A widget may watch a **read-only** provider directly —
   `menuProvider` is a `StreamProvider` over the collection, and wrapping it in a
   notifier that forwards a stream adds a layer with nothing in it. The notifier
-  exists where there is state to change: the ticket, the item sheet's draft.
+  exists where there is state to change: the ticket, and the writes each app
+  makes. **A form is not that state** — the item sheet's two controllers, its
+  category and its three flags live for one route, and a notifier over them is a
+  second copy of the same text to keep in step by hand.
 - **Notifiers know nothing about the UI** — no `BuildContext`, no navigation, no
   snackbars. `ref.listen` in the widget is how a state change becomes a screen
   effect.
