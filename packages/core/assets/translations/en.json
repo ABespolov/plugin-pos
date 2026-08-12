@@ -8,13 +8,15 @@
   },
   "pos": {
     "title": "Order",
-    "menu_empty": "The menu is empty",
-    "order_empty": "Tap an item to start an order",
+    "menu_empty": "Nothing on the menu yet.",
+    "menu_empty_hint": "Items added in the manager app appear here.",
+    "order_empty": "Tap an item to start.",
     "total": "Total",
-    "checkout": "Charge {amount}",
-    "clear_order": "Clear order",
-    "line_repriced": "Was {previous}, now {current}",
-    "line_removed": "No longer on the menu"
+    "clear": "Clear",
+    "remove_line": "Remove",
+    "line_off_menu": "Off the menu",
+    "line_new_price": "New price",
+    "load_failed": "Couldn't load the menu."
   },
   "manager": {
     "item_count": {

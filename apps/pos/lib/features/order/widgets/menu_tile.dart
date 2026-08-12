@@ -14,7 +14,7 @@ class MenuTile extends StatelessWidget {
     this.onPressed,
   });
 
-  static const double _height = 84;
+  static const double height = 84;
   static const int _nameLines = 2;
   static const double _arrivalRise = 4;
 
@@ -59,7 +59,7 @@ class MenuTile extends StatelessWidget {
         child: AnimatedContainer(
           duration: AppMotion.ui,
           curve: AppMotion.easeOut,
-          height: _height.r,
+          height: height.r,
           padding: EdgeInsets.all(AppSpacing.insetSurface.r),
           decoration: BoxDecoration(
             color: switch ((isAvailable, isHovered)) {
@@ -81,13 +81,19 @@ class MenuTile extends StatelessWidget {
                         maxLines: _nameLines,
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.tileTitle.r.copyWith(
-                          color: isAvailable ? AppColors.ink : AppColors.inkSoft,
+                          color: isAvailable
+                              ? AppColors.ink
+                              : AppColors.inkSoft,
                         ),
                       ),
                     ),
                     SizedBox(width: AppSpacing.s12.r),
                     if (isAvailable)
-                      Money(price, size: MoneySize.small, color: AppColors.inkSoft)
+                      Money(
+                        price,
+                        size: MoneySize.small,
+                        color: AppColors.inkSoft,
+                      )
                     else
                       Tag(soldOutLabel, tone: TagTone.blocked),
                   ],

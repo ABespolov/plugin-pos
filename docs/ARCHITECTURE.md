@@ -62,10 +62,15 @@ apps/manager/lib/
 
 apps/pos/lib/
   features/order/
-    domain/order.dart              the ticket: lines, total, reconciliation
-    providers/order_notifier.dart
+    domain/ticket.dart             the ticket: lines, quantities, total
+    domain/line_state.dart         what a line says when the menu moves under it
+    domain/menu_news.dart          one snapshot minus the one before it
+    providers/ticket_notifier.dart
+    widgets/category_chips.dart
     widgets/menu_grid.dart
+    widgets/menu_states.dart
     widgets/menu_tile.dart
+    widgets/order_line.dart
     widgets/order_slab.dart
     order_screen.dart
   main.dart
@@ -87,10 +92,11 @@ apps/pos/lib/
   a model imports `cloud_firestore` for `Timestamp`, inside its own `fromMap`.
   Mapping belongs in the class body (`CODE_STYLE.md`), and the alternative is a
   second mapping layer whose whole job is unwrapping one class.
-- **A data class and its notifier are separate files.** `domain/order.dart` holds
-  the freezed class; `providers/order_notifier.dart` imports it. Putting
-  `@freezed` and a notifier in one file drags Riverpod into everything that merely
-  wants the data.
+- **A data class and its notifier are separate files.** `domain/ticket.dart`
+  holds the class; `providers/ticket_notifier.dart` imports it. Putting the model
+  and a notifier in one file drags Riverpod into everything that merely wants the
+  data. Only `packages/core` runs a code generator, so a model outside it is
+  hand-written — one class does not earn `build_runner` in an app.
 - **Generated files (`*.freezed.dart`, slang's `*.g.dart`) are committed**, so
   `flutter pub get && flutter run` is the whole setup for someone running this
   cold.

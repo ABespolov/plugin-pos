@@ -1,11 +1,11 @@
 import 'package:design/design.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:pos/features/order/widgets/menu_tile.dart';
 
 class MenuTileSkeleton extends StatelessWidget {
   const MenuTileSkeleton({super.key});
 
-  static const double _height = 84;
   static const double _barHeight = 12;
 
   Widget _bar(int flex) {
@@ -24,7 +24,7 @@ class MenuTileSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: _height.r,
+      height: MenuTile.height.r,
       padding: EdgeInsets.all(AppSpacing.insetSurface.r),
       decoration: BoxDecoration(
         color: AppColors.surface,

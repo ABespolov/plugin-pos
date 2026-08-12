@@ -80,26 +80,32 @@ class Translations$pos$en {
 	/// en: 'Order'
 	String get title => 'Order';
 
-	/// en: 'The menu is empty'
-	String get menuEmpty => 'The menu is empty';
+	/// en: 'Nothing on the menu yet.'
+	String get menuEmpty => 'Nothing on the menu yet.';
 
-	/// en: 'Tap an item to start an order'
-	String get orderEmpty => 'Tap an item to start an order';
+	/// en: 'Items added in the manager app appear here.'
+	String get menuEmptyHint => 'Items added in the manager app appear here.';
+
+	/// en: 'Tap an item to start.'
+	String get orderEmpty => 'Tap an item to start.';
 
 	/// en: 'Total'
 	String get total => 'Total';
 
-	/// en: 'Charge {amount}'
-	String checkout({required Object amount}) => 'Charge ${amount}';
+	/// en: 'Clear'
+	String get clear => 'Clear';
 
-	/// en: 'Clear order'
-	String get clearOrder => 'Clear order';
+	/// en: 'Remove'
+	String get removeLine => 'Remove';
 
-	/// en: 'Was {previous}, now {current}'
-	String lineRepriced({required Object previous, required Object current}) => 'Was ${previous}, now ${current}';
+	/// en: 'Off the menu'
+	String get lineOffMenu => 'Off the menu';
 
-	/// en: 'No longer on the menu'
-	String get lineRemoved => 'No longer on the menu';
+	/// en: 'New price'
+	String get lineNewPrice => 'New price';
+
+	/// en: 'Couldn't load the menu.'
+	String get loadFailed => 'Couldn\'t load the menu.';
 }
 
 // Path: manager
@@ -188,13 +194,15 @@ extension on Translations {
 			'common.cancel' => 'Cancel',
 			'common.delete' => 'Delete',
 			'pos.title' => 'Order',
-			'pos.menuEmpty' => 'The menu is empty',
-			'pos.orderEmpty' => 'Tap an item to start an order',
+			'pos.menuEmpty' => 'Nothing on the menu yet.',
+			'pos.menuEmptyHint' => 'Items added in the manager app appear here.',
+			'pos.orderEmpty' => 'Tap an item to start.',
 			'pos.total' => 'Total',
-			'pos.checkout' => ({required Object amount}) => 'Charge ${amount}',
-			'pos.clearOrder' => 'Clear order',
-			'pos.lineRepriced' => ({required Object previous, required Object current}) => 'Was ${previous}, now ${current}',
-			'pos.lineRemoved' => 'No longer on the menu',
+			'pos.clear' => 'Clear',
+			'pos.removeLine' => 'Remove',
+			'pos.lineOffMenu' => 'Off the menu',
+			'pos.lineNewPrice' => 'New price',
+			'pos.loadFailed' => 'Couldn\'t load the menu.',
 			'manager.itemCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 item', other: '${n} items', ), 
 			'manager.noItems' => 'No items yet',
 			'manager.soldOutCount' => ({required Object count}) => '${count} sold out',

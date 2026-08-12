@@ -1,26 +1,25 @@
 import 'package:design/design.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:pos/features/order/widgets/menu_tile.dart';
 
 class MenuGrid extends StatelessWidget {
-  const MenuGrid({required this.tiles, super.key, this.padding});
+  const MenuGrid({required this.tiles, super.key});
 
   static const int _columns = 3;
-  static const double _tileHeight = 84;
 
   final List<Widget> tiles;
-  final EdgeInsetsGeometry? padding;
 
   @override
   Widget build(BuildContext context) {
     return GridView.builder(
-      padding: padding,
+      padding: EdgeInsets.symmetric(horizontal: AppSpacing.screenTablet.r),
       itemCount: tiles.length,
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: _columns,
         mainAxisSpacing: AppSpacing.s12.r,
         crossAxisSpacing: AppSpacing.s12.r,
-        mainAxisExtent: _tileHeight.r,
+        mainAxisExtent: MenuTile.height.r,
       ),
       itemBuilder: (context, index) => tiles[index],
     );

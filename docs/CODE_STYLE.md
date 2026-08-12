@@ -32,6 +32,14 @@ re-emitting an equivalent list rebuilds the whole menu on every snapshot. `Set` 
 that equality means one forgotten field becomes a silent bug, which is exactly
 what codegen is for.
 
+**In `packages/core`.** Only core runs a code generator, and a model that lives
+in one app — the manager's form rules, the POS's ticket — is hand-written rather
+than dragging `build_runner` into a second package for one class. That is only
+safe where equality is not load-bearing: those models are state a screen *sets*,
+where every new value is a real change, not a stream re-emitting something
+equivalent. A model an app receives, keys a `Map` by, or compares in a test
+belongs in core, with the generated `==`.
+
 **Firestore mapping is hand-written** — `fromMap` / `toMap` in the class body, not
 `json_serializable`. `Timestamp` is not a JSON type, and a converter for it costs
 more than the two methods it would save.
