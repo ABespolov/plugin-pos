@@ -67,8 +67,10 @@ Widget → provider/notifier → repository → Firestore
   from the moment they were added, so later menu edits do not change an open
   order.
 
-The UI is based on the prototype in `../plugin-design`. It defines the screens,
-states and design tokens; Flutter implements them.
+The UI is based on the prototype in
+[plugin-pos-design](https://github.com/ABespolov/plugin-pos-design), checked out
+next to this repository as `../plugin-design`. It defines the screens, states and
+design tokens; Flutter implements them.
 
 More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and
 [docs/FIRESTORE.md](docs/FIRESTORE.md).
