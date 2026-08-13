@@ -19,6 +19,9 @@ class MenuScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: AppColors.paper,
       body: SafeArea(
+        // The 40 under the button is already the home indicator's room — the
+        // prototype draws the indicator over the screen, not above it.
+        bottom: false,
         child: ref
             .watch(menuProvider)
             .when(
